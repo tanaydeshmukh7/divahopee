@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Donate | Divahope Foundation</title>
+<meta name="description" content="Make a donation to Divahope Foundation. Your contribution helps provide education, healthcare, and hope to children in need."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#ff6b6b",
+                    "background-light": "#f8f5f5",
+                    "background-dark": "#230f0f",
+                },
+                fontFamily: {
+                    "display": ["Lexend"]
+                },
+                borderRadius: {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+                },
+            },
+        },
+    }
+</script>
+<style>
+    .glass-nav {
+        background: rgba(248, 245, 245, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 107, 107, 0.1);
+    }
+    .soft-shadow {
+        box-shadow: 0 10px 30px -10px rgba(255, 107, 107, 0.15);
+    }
+    .footer-gradient {
+        background: linear-gradient(180deg, #f8f5f5 0%, #ffe8e8 100%);
+    }
+    .amount-btn {
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .amount-btn:hover, .amount-btn.active {
+        background-color: #ff6b6b;
+        color: white;
+        border-color: #ff6b6b;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px -6px rgba(255, 107, 107, 0.4);
+    }
+    .donate-card {
+        transition: all 0.4s ease;
+    }
+    .donate-card:hover {
+        transform: translateY(-6px);
+    }
+    @keyframes pulse-ring {
+        0% { transform: scale(0.8); opacity: 1; }
+        100% { transform: scale(2.2); opacity: 0; }
+    }
+    .pulse-ring::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 3px solid #ff6b6b;
+        animation: pulse-ring 2s ease-out infinite;
+    }
+    @keyframes countUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .count-up {
+        animation: countUp 0.6s ease-out forwards;
+    }
+</style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100">
+
+<!-- Sticky Glassmorphism Navbar -->
+<nav class="fixed top-0 w-full z-50 glass-nav">
+<div class="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons text-lg">volunteer_activism</span>
+</div>
+<span class="text-lg md:text-2xl font-bold tracking-tight text-slate-900">Divahope<span class="text-primary">.</span></span>
+</div>
+<div class="hidden md:flex items-center space-x-8 font-medium text-slate-600">
+<a class="hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="hover:text-primary transition-colors" href="about.html">About</a>
+<a class="hover:text-primary transition-colors" href="contact.html">Contact</a>
+<a class="hover:text-primary transition-colors" href="merchandise.html">Merch</a>
+<a class="hover:text-primary transition-colors" href="blog.html">Blog</a>
+<a class="text-primary font-semibold" href="donate.html">Donate</a>
+</div>
+<div class="flex items-center space-x-2 md:space-x-4">
+<a href="donate.html" class="px-4 md:px-6 py-2 md:py-2.5 text-sm md:text-base bg-primary text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary/30 transition-all transform hover:-translate-y-0.5 active:scale-95">
+    Donate
+</a>
+<button id="hamburger-btn" class="md:hidden p-2 text-slate-900 hover:text-primary transition-colors">
+<span class="material-icons">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden fixed top-20 left-0 right-0 bg-white/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-primary/10 shadow-lg z-40">
+<div class="max-w-7xl mx-auto px-4 py-4 space-y-2">
+<a href="index.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Home</a>
+<a href="about.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">About</a>
+<a href="contact.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Contact</a>
+<a href="merchandise.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Merch</a>
+<a href="blog.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Blog</a>
+<a href="donate.html" class="block px-4 py-3 rounded-lg bg-primary/10 text-primary transition-colors font-medium">Donate</a>
+</div>
+</div>
+</nav>
+<script>
+document.getElementById('hamburger-btn').addEventListener('click', function() {
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.toggle('hidden');
+});
+</script>
+
+<!-- Hero Section -->
+<section class="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden">
+    <div class="absolute top-24 left-[-5%] w-80 h-80 bg-primary/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-[-8%] w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 md:px-6 text-center relative z-10">
+        <div class="relative inline-block mb-8">
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto pulse-ring relative">
+                <span class="material-icons text-primary text-4xl">favorite</span>
+            </div>
+        </div>
+        <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-slate-900 leading-tight mb-6">
+            Make a <span class="text-primary">Difference</span>
+        </h1>
+        <p class="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-8">
+            Your generosity provides education, healthcare, and hope to children who need it most. Every contribution, no matter how small, creates ripples of change.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-8 text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="material-icons text-primary text-lg">verified</span>
+                Tax Deductible
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="material-icons text-primary text-lg">lock</span>
+                Secure Payment
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="material-icons text-primary text-lg">visibility</span>
+                100% Transparent
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Donation Form Section -->
+<section class="py-12 md:py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 md:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 md:gap-12">
+            <!-- Left: Donation Form -->
+            <div class="lg:col-span-3">
+                <div class="bg-background-light rounded-2xl soft-shadow border border-primary/5 p-6 md:p-10">
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Choose Your Impact</h2>
+                    <p class="text-slate-500 mb-8">Select a donation amount or enter a custom one.</p>
+
+                    <!-- Donation Type Toggle -->
+                    <div class="flex bg-white rounded-xl p-1 mb-8 border border-slate-100">
+                        <button id="one-time-btn" class="flex-1 py-3 rounded-lg text-sm font-bold transition-all bg-primary text-white shadow-md" onclick="setDonationType('one-time')">One-Time</button>
+                        <button id="monthly-btn" class="flex-1 py-3 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-primary" onclick="setDonationType('monthly')">Monthly</button>
+                    </div>
+
+                    <!-- Amount Selection -->
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <button class="amount-btn py-4 border-2 border-slate-200 rounded-xl font-bold text-lg text-slate-700" onclick="selectAmount(500, this)">₹500</button>
+                        <button class="amount-btn py-4 border-2 border-slate-200 rounded-xl font-bold text-lg text-slate-700 active" onclick="selectAmount(1000, this)">₹1,000</button>
+                        <button class="amount-btn py-4 border-2 border-slate-200 rounded-xl font-bold text-lg text-slate-700" onclick="selectAmount(2500, this)">₹2,500</button>
+                        <button class="amount-btn py-4 border-2 border-slate-200 rounded-xl font-bold text-lg text-slate-700" onclick="selectAmount(5000, this)">₹5,000</button>
+                        <button class="amount-btn py-4 border-2 border-slate-200 rounded-xl font-bold text-lg text-slate-700" onclick="selectAmount(10000, this)">₹10,000</button>
+                        <button class="amount-btn py-4 border-2 border-slate-200 rounded-xl font-bold text-lg text-slate-700" onclick="selectAmount(25000, this)">₹25,000</button>
+                    </div>
+
+                    <!-- Custom Amount -->
+                    <div class="mb-8">
+                        <label class="text-sm font-semibold text-slate-700 ml-1 mb-2 block">Custom Amount</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-lg">₹</span>
+                            <input id="custom-amount" type="number" min="1" class="w-full pl-10 pr-5 py-4 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all text-lg font-semibold placeholder:text-slate-300 placeholder:font-normal" placeholder="Enter your amount" oninput="clearAmountBtns()"/>
+                        </div>
+                    </div>
+
+                    <!-- Donor Information -->
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Your Information</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700 ml-1">Full Name</label>
+                            <input class="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all placeholder:text-slate-400" placeholder="John Doe" type="text"/>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-slate-700 ml-1">Email</label>
+                            <input class="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all placeholder:text-slate-400" placeholder="john@example.com" type="email"/>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mb-6">
+                        <label class="text-sm font-semibold text-slate-700 ml-1">Message (Optional)</label>
+                        <textarea class="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all placeholder:text-slate-400 resize-none" placeholder="Leave a message of support..." rows="3"></textarea>
+                    </div>
+
+                    <!-- Dedication Toggle -->
+                    <div class="flex items-center gap-3 mb-8 p-4 bg-white rounded-xl border border-slate-100">
+                        <input type="checkbox" id="dedicate-check" class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary"/>
+                        <label for="dedicate-check" class="text-sm text-slate-600 cursor-pointer">Dedicate this donation in honor of someone</label>
+                    </div>
+
+                    <!-- Donate Button -->
+                    <button id="donate-submit-btn" class="w-full py-5 bg-primary text-white text-lg font-bold rounded-xl hover:bg-primary/90 hover:scale-[1.01] active:scale-[0.99] transition-all shadow-xl shadow-primary/30 flex items-center justify-center gap-3">
+                        <span class="material-icons text-2xl">favorite</span>
+                        <span>Donate ₹1,000</span>
+                    </button>
+                    <p class="text-xs text-slate-400 text-center mt-4 flex items-center justify-center gap-1">
+                        <span class="material-icons text-xs">lock</span>
+                        Your payment is secured with 256-bit SSL encryption
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Impact Info -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Impact Card -->
+                <div class="bg-primary rounded-2xl p-6 md:p-8 text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
+                    <h3 class="text-xl font-bold mb-6 relative z-10">Your Impact</h3>
+                    <div class="space-y-5 relative z-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons text-sm">menu_book</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold">₹500</p>
+                                <p class="text-sm text-white/70">Provides school supplies for 1 child for a month</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons text-sm">restaurant</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold">₹1,000</p>
+                                <p class="text-sm text-white/70">Feeds a child nutritious meals for an entire month</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons text-sm">local_hospital</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold">₹2,500</p>
+                                <p class="text-sm text-white/70">Covers a full health checkup and basic medication</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <span class="material-icons text-sm">school</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold">₹10,000</p>
+                                <p class="text-sm text-white/70">Sponsors a child's education for one full semester</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="bg-background-light rounded-2xl soft-shadow border border-primary/5 p-6 md:p-8">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Why Donate to Us?</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                                <span class="material-icons text-sm">verified</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-slate-900">Registered 501(c)(3)</p>
+                                <p class="text-xs text-slate-400">All donations are tax-deductible</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                                <span class="material-icons text-sm">visibility</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-slate-900">Full Transparency</p>
+                                <p class="text-xs text-slate-400">Quarterly reports on fund utilization</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                                <span class="material-icons text-sm">trending_up</span>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-slate-900">92% Direct Impact</p>
+                                <p class="text-xs text-slate-400">92¢ of every ₹1 goes directly to programs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Donors -->
+                <div class="bg-background-light rounded-2xl soft-shadow border border-primary/5 p-6 md:p-8">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Recent Supporters</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-primary/20 rounded-full flex items-center justify-center text-primary text-xs font-bold">AK</div>
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-slate-800">Anita K.</p>
+                                <p class="text-xs text-slate-400">Donated ₹5,000 • 2 hours ago</p>
+                            </div>
+                            <span class="material-icons text-primary text-lg">favorite</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 text-xs font-bold">RS</div>
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-slate-800">Rahul S.</p>
+                                <p class="text-xs text-slate-400">Donated ₹2,500 • 5 hours ago</p>
+                            </div>
+                            <span class="material-icons text-primary text-lg">favorite</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-xs font-bold">PM</div>
+                            <div class="flex-1">
+                                <p class="text-sm font-semibold text-slate-800">Priya M.</p>
+                                <p class="text-xs text-slate-400">Donated ₹1,000 • 1 day ago</p>
+                            </div>
+                            <span class="material-icons text-primary text-lg">favorite</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Other Ways to Help -->
+<section class="py-16 md:py-24 bg-background-light">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <div class="text-center mb-12 md:mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Other Ways to <span class="text-primary">Help</span></h2>
+            <p class="text-slate-500 max-w-xl mx-auto">Financial donations are wonderful, but there are many other ways to support our mission.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <div class="donate-card bg-white p-6 md:p-8 rounded-2xl soft-shadow border border-primary/5 text-center">
+                <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mx-auto mb-5">
+                    <span class="material-icons text-3xl">volunteer_activism</span>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Volunteer Your Time</h4>
+                <p class="text-sm text-slate-500 mb-4">Join our local teams and make a direct, hands-on impact in communities.</p>
+                <a href="contact.html" class="text-primary font-bold text-sm flex items-center justify-center gap-1 hover:gap-2 transition-all">
+                    Get Involved <span class="material-icons text-sm">arrow_forward</span>
+                </a>
+            </div>
+            <div class="donate-card bg-white p-6 md:p-8 rounded-2xl soft-shadow border border-primary/5 text-center">
+                <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mx-auto mb-5">
+                    <span class="material-icons text-3xl">storefront</span>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Shop Our Merch</h4>
+                <p class="text-sm text-slate-500 mb-4">100% of merchandise profits go to funding our children's programs.</p>
+                <a href="merchandise.html" class="text-primary font-bold text-sm flex items-center justify-center gap-1 hover:gap-2 transition-all">
+                    Shop Now <span class="material-icons text-sm">arrow_forward</span>
+                </a>
+            </div>
+            <div class="donate-card bg-white p-6 md:p-8 rounded-2xl soft-shadow border border-primary/5 text-center">
+                <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mx-auto mb-5">
+                    <span class="material-icons text-3xl">share</span>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Spread the Word</h4>
+                <p class="text-sm text-slate-500 mb-4">Share our mission on social media and help us reach more people who care.</p>
+                <button class="text-primary font-bold text-sm flex items-center justify-center gap-1 hover:gap-2 transition-all mx-auto">
+                    Share Our Story <span class="material-icons text-sm">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-gradient pt-24 pb-12 border-t border-primary/10">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-12 mb-12 md:mb-16">
+<div class="space-y-6">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons text-sm">volunteer_activism</span>
+</div>
+<span class="text-xl font-bold text-slate-900">Divahope.</span>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">
+    A global non-profit organization dedicated to fostering hope and providing life-essential resources to children in marginalized communities.
+</p>
+<div class="flex space-x-4">
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-shadow" href="#">
+<i class="material-icons text-lg">facebook</i>
+</a>
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-shadow" href="#">
+<i class="material-icons text-lg">camera_alt</i>
+</a>
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-shadow" href="#">
+<i class="material-icons text-lg">link</i>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Quick Links</h4>
+<ul class="space-y-4 text-slate-500 text-sm">
+<li><a class="hover:text-primary transition-colors" href="index.html">Home</a></li>
+<li><a class="hover:text-primary transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="contact.html">Contact</a></li>
+<li><a class="hover:text-primary transition-colors" href="merchandise.html">Merchandise</a></li>
+<li><a class="hover:text-primary transition-colors" href="blog.html">Blog</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Contact Us</h4>
+<ul class="space-y-4 text-slate-500 text-sm">
+<li class="flex items-center space-x-3">
+<span class="material-icons text-primary text-sm">location_on</span>
+<span>123 Hope Avenue, NY 10001</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-icons text-primary text-sm">email</span>
+<span>hello@divahope.org</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-icons text-primary text-sm">phone</span>
+<span>+1 (555) 000-HOPE</span>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Newsletter</h4>
+<p class="text-slate-500 text-xs mb-4">Stay updated with our monthly impact stories.</p>
+<div class="relative">
+<input class="w-full bg-white border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary shadow-sm" placeholder="Email address" type="email"/>
+<button class="absolute right-1 top-1 bottom-1 px-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+<span class="material-icons text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-12 border-t border-slate-200/50 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-slate-400 text-xs text-center md:text-left">
+    © 2024 Divahope Foundation. Registered 501(c)(3) Nonprofit Organisation.
+</p>
+<div class="flex space-x-6 text-xs text-slate-400">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+let selectedAmount = 1000;
+let donationType = 'one-time';
+
+function selectAmount(amount, btn) {
+    selectedAmount = amount;
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('custom-amount').value = '';
+    updateDonateButton();
+}
+
+function clearAmountBtns() {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    const val = document.getElementById('custom-amount').value;
+    if (val) selectedAmount = parseInt(val);
+    updateDonateButton();
+}
+
+function setDonationType(type) {
+    donationType = type;
+    const oneTimeBtn = document.getElementById('one-time-btn');
+    const monthlyBtn = document.getElementById('monthly-btn');
+    if (type === 'one-time') {
+        oneTimeBtn.className = 'flex-1 py-3 rounded-lg text-sm font-bold transition-all bg-primary text-white shadow-md';
+        monthlyBtn.className = 'flex-1 py-3 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-primary';
+    } else {
+        monthlyBtn.className = 'flex-1 py-3 rounded-lg text-sm font-bold transition-all bg-primary text-white shadow-md';
+        oneTimeBtn.className = 'flex-1 py-3 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-primary';
+    }
+    updateDonateButton();
+}
+
+function updateDonateButton() {
+    const btn = document.getElementById('donate-submit-btn');
+    const label = donationType === 'monthly' ? `Donate ₹${selectedAmount.toLocaleString('en-IN')}/month` : `Donate ₹${selectedAmount.toLocaleString('en-IN')}`;
+    btn.querySelector('span:last-child').textContent = label;
+}
+</script>
+
+</body></html>

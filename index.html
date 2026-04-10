@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Divahope Foundation | Spreading Hope, Changing Lives</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff6b6b",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#230f0f",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-nav {
+            background: rgba(248, 245, 245, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 107, 107, 0.1);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(235, 224, 255, 0.85) 0%, rgba(210, 230, 255, 0.85) 100%);
+        }
+        .soft-shadow {
+            box-shadow: 0 10px 30px -10px rgba(255, 107, 107, 0.15);
+        }
+        .footer-gradient {
+            background: linear-gradient(180deg, #f8f5f5 0%, #ffe8e8 100%);
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100">
+<!-- Sticky Glassmorphism Navbar -->
+<nav class="fixed top-0 w-full z-50 glass-nav">
+<div class="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons text-lg">volunteer_activism</span>
+</div>
+<span class="text-lg md:text-2xl font-bold tracking-tight text-slate-900">Divahope<span class="text-primary">.</span></span>
+</div>
+<div class="hidden md:flex items-center space-x-8 font-medium text-slate-600">
+<a class="hover:text-primary transition-colors" href="about.html">About</a>
+<a class="hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="hover:text-primary transition-colors" href="contact.html">Contact</a>
+<a class="hover:text-primary transition-colors" href="merchandise.html">Merch</a>
+<a class="hover:text-primary transition-colors" href="blog.html">Blog</a>
+<a class="hover:text-primary transition-colors" href="donate.html">Donate</a>
+</div>
+<div class="flex items-center space-x-2 md:space-x-4">
+<a href="donate.html" class="px-4 md:px-6 py-2 md:py-2.5 text-sm md:text-base bg-primary text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary/30 transition-all transform hover:-translate-y-0.5 active:scale-95">
+    Donate
+</a>
+<!-- Hamburger Menu Button -->
+<button id="hamburger-btn" class="md:hidden p-2 text-slate-900 hover:text-primary transition-colors">
+<span class="material-icons">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden fixed top-20 left-0 right-0 bg-white/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-primary/10 shadow-lg z-40">
+<div class="max-w-7xl mx-auto px-4 py-4 space-y-2">
+<a href="index.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Home</a>
+<a href="about.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">About</a>
+<a href="contact.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Contact</a>
+<a href="merchandise.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Merch</a>
+<a href="blog.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Blog</a>
+<a href="donate.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Donate</a>
+</div>
+</div>
+</nav>
+<script>
+document.getElementById('hamburger-btn').addEventListener('click', function() {
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.toggle('hidden');
+});
+</script>
+<!-- Hero Section -->
+<div class="absolute inset-0 z-0">
+<img alt="Divahope background" class="w-full h-full object-cover" data-alt="Group of diverse smiling children outdoors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcG1dc2E2NDs7eiBLRoMkvnGrMZcxo8nfnpG4PAVaDBGazp4Rjyh9wpue7EMnUEQGWtiyv-yYmAQJ5jwMLXrGZzmI2TJDlnglOWNLq8PExgmRkYWMg-ciaEvqfsmLWN2VS0Elw0DLOFOGZCHBLhTZlE4Vzfs_14A3JeGHyB5pbPLgq1zDDtssf5YBvMSllGanpADFEH3YOczTRxLV_BARF7Jp7YGRfL46Qsd2ye2XgF0KcRL16u5F2oXceIbme4dlggmS3F89XsgA"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 md:px-6 pt-32 md:pt-0 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center min-h-screen md:min-h-auto">
+<div class="space-y-8">
+<span class="inline-block px-4 py-1.5 bg-primary/10 text-primary font-semibold rounded-full text-sm uppercase tracking-wider">
+                    Divahope Foundation
+                </span>
+<h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-slate-900 leading-tight md:leading-[1.1]">
+                    Spreading Hope, <br/><span class="text-primary">Changing Lives.</span>
+</h1>
+<p class="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-lg">
+                    Join Divahope Foundation in providing education, nutrition, and a brighter future for children in need across the globe.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="px-8 py-4 bg-primary text-white font-bold rounded-xl text-lg hover:bg-primary/90 transition-all shadow-xl shadow-primary/20">
+                        Become a Donor
+                    </button>
+<button class="px-8 py-4 bg-white/80 backdrop-blur-sm text-slate-700 font-bold rounded-xl text-lg hover:bg-white transition-all border border-white/50">
+                        Watch Our Story
+                    </button>
+</div>
+</div>
+<div class="hidden md:block">
+<div class="relative">
+<div class="absolute -top-6 -left-6 w-24 h-24 bg-primary/20 rounded-full blur-2xl"></div>
+<img alt="Child portrait" class="rounded-xl shadow-2xl relative z-10 border-8 border-white/50" data-alt="Close up portrait of a smiling child" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSdSsNm3_5Ez-4hH34NZWdmU3KqA1XLjQXavi77Xt3hYiHc3Cwgm8MEUIbuqeqT6de0aDBsrQqt0L9qTpi9_iluSUOCQ74AgfvFNS4xv2NoLsN1lo4ie1xcv5gR5hosW1O1RVb1f2FeXhjS73liqpPvLqjExrMwfPoUksQzp43bz4Pfft8VBDaU1b_5sUqjccA0G9pyih9OocEiFkuMfcHXRCilf_UAW3av6Cxf2FsH1B1LG0y4v5BjFm-EFt3yZyfh3l5sPk8Nic"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Impact Stats Section -->
+<section class="py-24 bg-white">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-12">
+<div class="px-3 md:px-6 py-3 md:py-4 rounded-xl bg-background-light soft-shadow border border-primary/5">
+<div class="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-2">5000+</div>
+<p class="text-xs sm:text-sm md:text-base text-slate-500 font-medium">Lives Impacted</p>
+</div>
+<div class="px-3 md:px-6 py-3 md:py-4 rounded-xl bg-background-light soft-shadow border border-primary/5">
+<div class="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-2">20+</div>
+<p class="text-xs sm:text-sm md:text-base text-slate-500 font-medium">Schools Supported</p>
+</div>
+<div class="px-3 md:px-6 py-3 md:py-4 rounded-xl bg-background-light soft-shadow border border-primary/5">
+<div class="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-2">100k+</div>
+<p class="text-xs sm:text-sm md:text-base text-slate-500 font-medium">Meals Served</p>
+</div>
+<div class="px-3 md:px-6 py-3 md:py-4 rounded-xl bg-background-light soft-shadow border border-primary/5">
+<div class="text-3xl sm:text-4xl md:text-5xl font-bold text-primary mb-2">50+</div>
+<p class="text-xs sm:text-sm md:text-base text-slate-500 font-medium">Volunteers</p>
+</div>
+</div>
+</div>
+</section>
+<!-- About Preview Section -->
+<section class="py-24 bg-background-light">
+<div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center gap-8 md:gap-16">
+<div class="w-full md:w-1/2 relative">
+<div class="absolute inset-0 bg-primary/5 rounded-3xl -rotate-3"></div>
+<div class="relative bg-white p-4 rounded-3xl shadow-lg rotate-3 overflow-hidden">
+<img alt="Education mission" class="rounded-2xl w-full h-64 md:h-96 lg:h-[400px] object-cover" data-alt="Children learning together in a bright classroom" src="group.jpeg"/>
+</div>
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full flex items-center justify-center p-6 text-primary animate-pulse">
+<span class="material-icons text-5xl">school</span>
+</div>
+</div>
+<div class="w-full md:w-1/2 space-y-6">
+<h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Empowerment through <span class="text-primary">Education</span></h2>
+<p class="text-base md:text-lg text-slate-600 leading-relaxed">
+                    At Divahope Foundation, we believe that every child deserves a chance to dream. Our holistic approach ensures that nutrition, health, and quality education go hand-in-hand to break the cycle of poverty.
+                </p>
+<div class="space-y-4">
+<div class="flex items-start space-x-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-icons text-sm">check</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-800">Holistic Care</h4>
+<p class="text-slate-500">From mental health to physical nutrition, we cover it all.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-icons text-sm">check</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-800">Sustainable Growth</h4>
+<p class="text-slate-500">We empower communities to sustain their own development.</p>
+</div>
+</div>
+</div>
+<button class="mt-4 px-8 py-3 border-2 border-primary text-primary font-bold rounded-xl hover:bg-primary hover:text-white transition-all">
+                    Learn More About Us
+                </button>
+</div>
+</div>
+</section>
+<!-- Testimonials Slider -->
+<section class="py-24 bg-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16 space-y-4">
+<h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Voices of <span class="text-primary">Impact</span></h2>
+<p class="text-slate-500 max-w-2xl mx-auto">Hear from those whose lives have been transformed and those who make the transformation possible.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-background-light p-6 md:p-8 rounded-xl soft-shadow border border-primary/5 flex flex-col justify-between h-full">
+<div class="space-y-4">
+<div class="flex text-primary">
+<span class="material-icons text-lg">star</span>
+<span class="material-icons text-lg">star</span>
+<span class="material-icons text-lg">star</span>
+<span class="material-icons text-lg">star</span>
+<span class="material-icons text-lg">star</span>
+</div>
+<p class="text-xs sm:text-sm md:text-base text-slate-600 italic leading-relaxed">
+                            "Seeing the smiles on these children's faces when they received their first school kits was life-changing for me as a donor."
+                        </p>
+</div>
+<div class="flex items-center space-x-4 mt-8">
+<img alt="Donor" class="w-10 md:w-12 h-10 md:h-12 rounded-full object-cover" data-alt="Portrait of a smiling male donor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbtmAR8KvUy-g8m2_uorf6yEB6saUf-GHRAfFmLvQ6tk9MRO3LDZlimJ2AiHVAx63x95N4QyAc9d1LLXGfJ-Fz1A361Dw41H-M9GzwO7Av59NRbhlBQwKwCNXcmEThAHznovcwPE7ATxiAORByvjxmpq_2t3VnQRpJgfFrhImyxPdzSgkjcCl53MgGWnnHEM_i7KHY08BMKkIbHpcgAmIFYIlol4eCbiSd62oWW3aX3FlP91tm5-76y6zL6ZbsQKwrY614oo7-4U0"/>
+<div>
+<h4 class="font-bold text-sm md:text-base text-slate-900">Sarah Jenkins</h4>
+<p class="text-xs text-slate-400 uppercase tracking-wide">Monthly Supporter</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-primary p-6 md:p-8 rounded-xl shadow-xl shadow-primary/20 flex flex-col justify-between h-full md:scale-105 md:z-10">
+<div class="space-y-4 text-white">
+<div class="flex text-white/50">
+<span class="material-icons text-white text-lg">star</span>
+<span class="material-icons text-white text-lg">star</span>
+<span class="material-icons text-white text-lg">star</span>
+<span class="material-icons text-white text-lg">star</span>
+<span class="material-icons text-white text-lg">star</span>
+</div>
+<p class="italic leading-relaxed text-sm md:text-lg">
+                            "Divahope didn't just give me books; they gave me the confidence to believe that I could become a doctor one day."
+                        </p>
+</div>
+<div class="flex items-center space-x-4 mt-8">
+<img alt="Beneficiary" class="w-10 md:w-12 h-10 md:h-12 rounded-full object-cover border-2 border-white/30" data-alt="Portrait of a happy young girl beneficiary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAumW3eJRDn3iGCV-F48X7m2Wyyy0UBXSUSm9X4js_0IE6Qazh_UoX87LGUGf0Ak95yN1EiB-vgegNRDtYScEwAm7njoeXc1OLJFmOQOYRie6ouWKh0n3iug14D9DpsGK9wWHjy6BibnZp3jxMWMJ14xYKa7m40isZrf7lMIcH4gsdSnEj8B5Df47ypyyu2IHc_i2KFQ3QdG7nPbUHEKjTrSfd7lPsp9KdZM_hM26dy0eQZriLB3nQsRA8ut4X1gQUFSKoZY00cCYE"/>
+<div class="text-white">
+<h4 class="font-bold text-sm md:text-base">Amara K.</h4>
+<p class="text-xs text-white/70 uppercase tracking-wide">Program Graduate</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-background-light p-6 md:p-8 rounded-xl soft-shadow border border-primary/5 flex flex-col justify-between h-full">
+<div class="space-y-4">
+<div class="flex text-primary">
+<span class="material-icons text-lg">star</span>
+<span class="material-icons text-lg">star</span>
+<span class="material-icons text-lg">star</span>
+<span class="material-icons text-lg">star</span>
+<span class="material-icons text-lg">star</span>
+</div>
+<p class="text-xs sm:text-sm md:text-base text-slate-600 italic leading-relaxed">
+                            "The transparency of this NGO is what keeps me coming back. I know exactly where my money is going and who it's helping."
+                        </p>
+</div>
+<div class="flex items-center space-x-4 mt-8">
+<img alt="Donor" class="w-10 md:w-12 h-10 md:h-12 rounded-full object-cover" data-alt="Portrait of a smiling professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU7t1z_7LIT1ojheWa7Pm62Ji3YWmpHOD8nmEpnrS77kH2HV2Iq27W7Jsagh28g2R4jiBqSTPRQFF4OaxljZj12JLo6xBVXC_uh7Ev1g7hRFw5in3ZsKc0Ms9flZT-nDVhBDHrMtlET9HiNRkKfkrG-v9xXlPwJH7Vf53Ooyp3yljAcvOnuY5zgMRR87Fx8jNEisFSwSraYeoGrhdE9mzU307pVn0obtSvgT-DU3TADt-JBVxRkrlVgDYdw_gpEkAfEPxSfKcXRqk"/>
+<div>
+<h4 class="font-bold text-sm md:text-base text-slate-900">David Chen</h4>
+<p class="text-xs text-slate-400 uppercase tracking-wide">Corporate Partner</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Video Section -->
+<section class="py-24 bg-background-light">
+<div class="max-w-7xl mx-auto px-4 md:px-6">
+<div class="text-center mb-12 md:mb-16 space-y-4">
+<span class="inline-block px-4 py-1.5 bg-primary/10 text-primary font-semibold rounded-full text-sm uppercase tracking-wider">
+<span class="material-icons text-sm align-middle mr-1">play_circle</span>
+Watch & Be Inspired
+</span>
+<h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Our Story in <span class="text-primary">Motion</span></h2>
+<p class="text-slate-500 max-w-2xl mx-auto">See the real impact Divahope Foundation is making in communities around the world. Watch how your support transforms lives.</p>
+</div>
+<div class="relative max-w-4xl mx-auto">
+<!-- Decorative elements -->
+<div class="absolute -top-6 -left-6 w-24 h-24 bg-primary/20 rounded-full blur-2xl"></div>
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-2xl"></div>
+<div class="absolute -top-3 -right-3 w-12 h-12 bg-primary/20 rounded-full animate-pulse"></div>
+<div class="absolute -bottom-3 -left-3 w-8 h-8 bg-primary/30 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+<!-- Video Container -->
+<div class="relative bg-white p-3 md:p-4 rounded-2xl md:rounded-3xl shadow-2xl shadow-primary/10 border border-primary/5">
+<div class="rounded-xl md:rounded-2xl overflow-hidden aspect-video bg-slate-900">
+<video
+  class="w-full h-full object-cover"
+  controls
+  preload="metadata"
+  playsinline
+  title="Divahope Foundation - Our Story">
+  <source src="video.mp4" type="video/mp4"/>
+  Your browser does not support the video tag.
+</video>
+</div>
+</div>
+<!-- Stats below video -->
+<div class="flex flex-wrap justify-center gap-6 md:gap-12 mt-8 md:mt-12">
+<div class="text-center">
+<div class="text-2xl md:text-3xl font-bold text-primary">10K+</div>
+<p class="text-xs md:text-sm text-slate-500">Video Views</p>
+</div>
+<div class="text-center">
+<div class="text-2xl md:text-3xl font-bold text-primary">500+</div>
+<p class="text-xs md:text-sm text-slate-500">Shares</p>
+</div>
+<div class="text-center">
+<div class="text-2xl md:text-3xl font-bold text-primary">50+</div>
+<p class="text-xs md:text-sm text-slate-500">Countries Reached</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="footer-gradient pt-24 pb-12 border-t border-primary/10">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-12 mb-12 md:mb-16">
+<div class="space-y-6">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons text-sm">volunteer_activism</span>
+</div>
+<span class="text-xl font-bold text-slate-900">Divahope.</span>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">
+                        A global non-profit organization dedicated to fostering hope and providing life-essential resources to children in marginalized communities.
+                    </p>
+<div class="flex space-x-4">
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-shadow" href="#">
+<i class="material-icons text-lg">facebook</i>
+</a>
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-shadow" href="#">
+<i class="material-icons text-lg">camera_alt</i>
+</a>
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-shadow" href="#">
+<i class="material-icons text-lg">link</i>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Quick Links</h4>
+<ul class="space-y-4 text-slate-500 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Our Mission</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Success Stories</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Transparency Reports</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Volunteer</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Contact Us</h4>
+<ul class="space-y-4 text-slate-500 text-sm">
+<li class="flex items-center space-x-3">
+<span class="material-icons text-primary text-sm">location_on</span>
+<span>123 Hope Avenue, NY 10001</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-icons text-primary text-sm">email</span>
+<span>hello@divahope.org</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-icons text-primary text-sm">phone</span>
+<span>+1 (555) 000-HOPE</span>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Newsletter</h4>
+<p class="text-slate-500 text-xs mb-4">Stay updated with our monthly impact stories.</p>
+<div class="relative">
+<input class="w-full bg-white border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary shadow-sm" placeholder="Email address" type="email"/>
+<button class="absolute right-1 top-1 bottom-1 px-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+<span class="material-icons text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-12 border-t border-slate-200/50 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-slate-400 text-xs text-center md:text-left">
+                    © 2024 Divahope Foundation. Registered 501(c)(3) Nonprofit Organisation.
+                </p>
+<div class="flex space-x-6 text-xs text-slate-400">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blog | Divahope Foundation</title>
+<meta name="description" content="Read stories of hope and impact from the Divahope Foundation team. Insights on community empowerment, fundraising, and building change."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#ff6b6b",
+                    "background-light": "#f8f5f5",
+                    "background-dark": "#230f0f",
+                },
+                fontFamily: {
+                    "display": ["Lexend"]
+                },
+                borderRadius: {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+                },
+            },
+        },
+    }
+</script>
+<style>
+    .glass-nav {
+        background: rgba(248, 245, 245, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 107, 107, 0.1);
+    }
+    .soft-shadow {
+        box-shadow: 0 10px 30px -10px rgba(255, 107, 107, 0.15);
+    }
+    .footer-gradient {
+        background: linear-gradient(180deg, #f8f5f5 0%, #ffe8e8 100%);
+    }
+    .blog-card {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .blog-card:hover {
+        transform: translateY(-8px);
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+    .blog-expanded {
+        display: none;
+    }
+    .blog-expanded.active {
+        display: block;
+    }
+    .read-more-btn .expand-text { display: inline; }
+    .read-more-btn .collapse-text { display: none; }
+    .read-more-btn.active .expand-text { display: none; }
+    .read-more-btn.active .collapse-text { display: inline; }
+</style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100">
+
+<!-- Sticky Glassmorphism Navbar -->
+<nav class="fixed top-0 w-full z-50 glass-nav">
+<div class="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons text-lg">volunteer_activism</span>
+</div>
+<span class="text-lg md:text-2xl font-bold tracking-tight text-slate-900">Divahope<span class="text-primary">.</span></span>
+</div>
+<div class="hidden md:flex items-center space-x-8 font-medium text-slate-600">
+<a class="hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="hover:text-primary transition-colors" href="about.html">About</a>
+<a class="hover:text-primary transition-colors" href="contact.html">Contact</a>
+<a class="hover:text-primary transition-colors" href="merchandise.html">Merch</a>
+<a class="text-primary font-semibold" href="blog.html">Blog</a>
+<a class="hover:text-primary transition-colors" href="donate.html">Donate</a>
+</div>
+<div class="flex items-center space-x-2 md:space-x-4">
+<a href="donate.html" class="px-4 md:px-6 py-2 md:py-2.5 text-sm md:text-base bg-primary text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary/30 transition-all transform hover:-translate-y-0.5 active:scale-95">
+    Donate
+</a>
+<button id="hamburger-btn" class="md:hidden p-2 text-slate-900 hover:text-primary transition-colors">
+<span class="material-icons">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden fixed top-20 left-0 right-0 bg-white/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-primary/10 shadow-lg z-40">
+<div class="max-w-7xl mx-auto px-4 py-4 space-y-2">
+<a href="index.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Home</a>
+<a href="about.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">About</a>
+<a href="contact.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Contact</a>
+<a href="merchandise.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Merch</a>
+<a href="blog.html" class="block px-4 py-3 rounded-lg bg-primary/10 text-primary transition-colors font-medium">Blog</a>
+<a href="donate.html" class="block px-4 py-3 rounded-lg hover:bg-primary/10 hover:text-primary transition-colors font-medium text-slate-700">Donate</a>
+</div>
+</div>
+</nav>
+<script>
+document.getElementById('hamburger-btn').addEventListener('click', function() {
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.toggle('hidden');
+});
+</script>
+
+<!-- Hero Section -->
+<section class="relative pt-32 pb-12 md:pt-40 md:pb-20 overflow-hidden">
+    <div class="absolute top-20 right-[-10%] w-72 h-72 bg-primary/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-[-5%] w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 md:px-6 text-center relative z-10">
+        <span class="inline-block px-5 py-2 bg-primary/10 text-primary font-semibold rounded-full text-sm uppercase tracking-wider mb-6">
+            <span class="material-icons text-sm align-middle mr-1">auto_stories</span>
+            Stories & Insights
+        </span>
+        <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-slate-900 leading-tight mb-6">
+            Our <span class="text-primary">Blog</span>
+        </h1>
+        <p class="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            Voices from the heart of Divahope. Read inspiring stories, updates, and reflections from our team and community.
+        </p>
+    </div>
+</section>
+
+<!-- Featured Blog Posts -->
+<section class="py-12 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <div class="text-center mb-12 md:mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Featured <span class="text-primary">Stories</span></h2>
+            <p class="text-slate-500 max-w-xl mx-auto">Perspectives from the people who drive our mission forward.</p>
+        </div>
+
+        <!-- Blog Post 1 -->
+        <article class="mb-12 md:mb-16 bg-background-light rounded-2xl overflow-hidden soft-shadow border border-primary/5 fade-in-up">
+            <div class="p-6 md:p-10 lg:p-12">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full uppercase tracking-wider">Leadership</span>
+                    <span class="text-xs text-slate-400 flex items-center gap-1">
+                        <span class="material-icons text-xs">schedule</span> 8 min read
+                    </span>
+                </div>
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 mb-4 leading-tight">Building Hope, One Life at a Time</h2>
+                <div class="flex items-center gap-3 mb-6">
+                    <img src="jiya.jpeg" alt="Jiya Rathore" class="w-10 h-10 rounded-full object-cover border-2 border-primary/20"/>
+                    <div>
+                        <p class="font-semibold text-sm text-slate-900">Jiya Rathore</p>
+                        <p class="text-xs text-slate-400">Founder & Director</p>
+                    </div>
+                </div>
+                <div class="prose prose-slate max-w-none">
+                    <p class="text-slate-600 leading-relaxed mb-4">When I first imagined Divahopes, it wasn't a structured plan or a perfectly designed vision board—it was a feeling. A quiet but persistent realization that there are countless individuals around us who go unnoticed, unheard, and unsupported.</p>
+                    <p class="text-slate-600 leading-relaxed mb-4">It started with small observations. A child hesitating to speak. A family silently navigating hardships. People carrying struggles they never voice because the world rarely pauses long enough to listen. And in those moments, I understood something deeply important—sometimes, what people need most is not just help, but acknowledgment. To be seen. To be valued. To be understood.</p>
+                    <p class="text-slate-600 leading-relaxed"><strong class="text-slate-800">Divahopes was created to become that acknowledgment.</strong></p>
+                    <div class="blog-expanded" id="blog1-expanded">
+                        <p class="text-slate-600 leading-relaxed mt-4 mb-4">At its core, Divahopes is more than an NGO—it is a space built on empathy and action. A space where compassion is not just felt, but practiced. We aim to create an environment where individuals are not defined by their circumstances, but empowered to rise beyond them.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">From the very beginning, my vision has been rooted in sustainability. We don't believe in temporary solutions that fade with time. We believe in creating change that lasts—change that continues to grow within communities even when we step back. This means focusing on empowerment rather than dependency, and collaboration rather than intervention.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">What truly brings this vision to life is the people behind it. Every volunteer, every team member, and every supporter contributes something invaluable—their belief. And when people come together with a shared purpose, even the smallest efforts begin to create meaningful impact.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Of course, the journey hasn't always been easy. There have been moments of uncertainty—times when resources felt limited, when challenges seemed overwhelming, and when the path forward wasn't entirely clear. But in those moments, something always reminded me why we started. A smile, a small success, a story of transformation—each one reaffirming that even the smallest step forward matters.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Through this journey, I've come to realize a simple but powerful truth: <strong class="text-slate-800">hope does not require perfection—it requires persistence.</strong></p>
+                        <p class="text-slate-600 leading-relaxed mb-4">As the CEO, I don't view leadership as authority. To me, it is responsibility. It is about listening, guiding, and ensuring that our vision remains strong even during difficult times. It is about growing alongside the team and learning from every experience we encounter.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Divahopes is still at the beginning of its journey, but the impact we aspire to create is limitless. We aim to reach more communities, build stronger support systems, and create opportunities that truly make a difference.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">To everyone who has supported us so far—thank you for believing in something bigger than yourself. And to those who are just discovering Divahopes, welcome. You are now a part of this journey.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Because in the end, Divahopes is not just about what we do—it's about what we stand for.</p>
+                        <p class="text-slate-700 leading-relaxed font-semibold italic">And what we stand for is simple: hope, with purpose.</p>
+                    </div>
+                </div>
+                <button onclick="toggleBlog('blog1-expanded', this)" class="read-more-btn mt-6 flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                    <span class="expand-text">Read Full Article</span>
+                    <span class="collapse-text">Show Less</span>
+                    <span class="material-icons text-sm">arrow_forward</span>
+                </button>
+            </div>
+        </article>
+
+        <!-- Blog Post 2 -->
+        <article class="mb-12 md:mb-16 bg-background-light rounded-2xl overflow-hidden soft-shadow border border-primary/5 fade-in-up">
+            <div class="p-6 md:p-10 lg:p-12">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="px-3 py-1 bg-emerald-500/10 text-emerald-600 text-xs font-bold rounded-full uppercase tracking-wider">Programs</span>
+                    <span class="text-xs text-slate-400 flex items-center gap-1">
+                        <span class="material-icons text-xs">schedule</span> 7 min read
+                    </span>
+                </div>
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 mb-4 leading-tight">Turning Intentions into Impact</h2>
+                <div class="flex items-center gap-3 mb-6">
+                    <img src="maruti.jpeg" alt="Marutinandan Gupta" class="w-10 h-10 rounded-full object-cover border-2 border-primary/20"/>
+                    <div>
+                        <p class="font-semibold text-sm text-slate-900">Marutinandan Gupta</p>
+                        <p class="text-xs text-slate-400">Health & Nutrition Head</p>
+                    </div>
+                </div>
+                <div class="prose prose-slate max-w-none">
+                    <p class="text-slate-600 leading-relaxed mb-4">At Divahopes, every initiative begins with an idea—but ideas alone are never enough. What truly matters is how those ideas translate into meaningful, measurable impact on the ground.</p>
+                    <p class="text-slate-600 leading-relaxed mb-4">As a Program Manager, my role lies in bridging that gap between intention and reality. It involves transforming plans into action, and action into results that genuinely improve lives. But before any program begins, there is one step we prioritize above everything else—understanding.</p>
+                    <p class="text-slate-600 leading-relaxed">We believe that meaningful change starts with listening. Each community we work with has its own challenges, strengths, and perspectives.</p>
+                    <div class="blog-expanded" id="blog2-expanded">
+                        <p class="text-slate-600 leading-relaxed mt-4 mb-4">There is no universal solution that fits all, which is why our approach is always tailored, inclusive, and grounded in real experiences rather than assumptions.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Once we understand the needs, we design programs that focus not just on immediate relief, but on long-term empowerment. Whether it is educational support, awareness initiatives, or community engagement, our goal is to create systems that continue to benefit people even after our direct involvement reduces.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">One of the most rewarding aspects of this work is witnessing transformation firsthand. It may not always be dramatic or immediate, but it is always meaningful. A child gaining confidence to express themselves, individuals coming together to support one another, or a community beginning to believe in its own potential—these moments define success for us.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">However, the journey is not without its challenges. There are logistical constraints, limited resources, and sometimes even resistance to change. Progress can be slow, and outcomes are not always immediate. But over time, I've learned that <strong class="text-slate-800">impact is not about speed—it is about consistency.</strong></p>
+                        <p class="text-slate-600 leading-relaxed mb-4">At Divahopes, we focus on building solutions that last. This means creating programs that empower people rather than making them dependent. It means fostering ownership within communities so that they continue to grow independently.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Our work is guided by three key principles: empathy, collaboration, and sustainability. We listen before we act, we work alongside communities rather than imposing solutions, and we build systems designed to endure.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Perhaps the most important lesson I've learned through this journey is that real change begins when people start believing in themselves. When individuals recognize their own strength and potential, transformation becomes not just possible, but inevitable.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Divahopes is not just implementing programs—we are building trust, nurturing confidence, and creating pathways for lasting change.</p>
+                        <p class="text-slate-700 leading-relaxed font-semibold italic">As we move forward, our commitment remains the same: to ensure that every effort we make leads to genuine, meaningful impact. Because true change is not just about what we start—it is about what continues long after we leave.</p>
+                    </div>
+                </div>
+                <button onclick="toggleBlog('blog2-expanded', this)" class="read-more-btn mt-6 flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                    <span class="expand-text">Read Full Article</span>
+                    <span class="collapse-text">Show Less</span>
+                    <span class="material-icons text-sm">arrow_forward</span>
+                </button>
+            </div>
+        </article>
+
+        <!-- Blog Post 3 -->
+        <article class="mb-12 md:mb-16 bg-background-light rounded-2xl overflow-hidden soft-shadow border border-primary/5 fade-in-up">
+            <div class="p-6 md:p-10 lg:p-12">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="px-3 py-1 bg-blue-500/10 text-blue-600 text-xs font-bold rounded-full uppercase tracking-wider">Fundraising</span>
+                    <span class="text-xs text-slate-400 flex items-center gap-1">
+                        <span class="material-icons text-xs">schedule</span> 6 min read
+                    </span>
+                </div>
+                <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 mb-4 leading-tight">The Power of Giving: Small Contributions, Big Change</h2>
+                <div class="flex items-center gap-3 mb-6">
+                    <img src="ath.jpeg" alt="Atharava Kalhane" class="w-10 h-10 rounded-full object-cover border-2 border-primary/20"/>
+                    <div>
+                        <p class="font-semibold text-sm text-slate-900">Atharava Kalhane</p>
+                        <p class="text-xs text-slate-400">Global Education Lead</p>
+                    </div>
+                </div>
+                <div class="prose prose-slate max-w-none">
+                    <p class="text-slate-600 leading-relaxed mb-4">When people hear the term "fundraising," they often think in terms of numbers—targets, amounts, and financial goals. But at Divahopes, fundraising is about something far more meaningful than numbers. It is about people, trust, and shared purpose.</p>
+                    <p class="text-slate-600 leading-relaxed mb-4">Every contribution we receive carries a story. It represents someone's belief in our mission and their willingness to be part of a larger impact. This makes fundraising not just a process, but a deeply human connection between those who want to help and those who need support.</p>
+                    <p class="text-slate-600 leading-relaxed">At its core, fundraising is about building relationships. It is about creating a community of individuals who believe in the same vision.</p>
+                    <div class="blog-expanded" id="blog3-expanded">
+                        <p class="text-slate-600 leading-relaxed mt-4 mb-4">One of the most powerful aspects of this work is realizing how even the smallest contributions can create significant change. A single donation can contribute to resources, support initiatives, or enable opportunities that impact multiple lives. The scale of giving may vary, but the intention behind it is what truly matters.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">However, fundraising also comes with challenges. Building awareness, reaching the right audience, and maintaining consistent support requires effort and persistence. There are moments of uncertainty, where outcomes are unpredictable and progress feels slow.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">But what keeps us going is the belief in our mission and the trust of our supporters.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">At Divahopes, we focus on three core pillars in our fundraising approach: <strong class="text-slate-800">transparency, engagement, and authenticity.</strong> We ensure that every contributor understands how their support is being used. We build meaningful relationships with our supporters, and we share real stories of impact that reflect the true essence of our work.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Through this journey, I have learned that giving is not just about helping others—it also transforms the giver. It builds empathy, fosters connection, and reminds us that we are all part of something larger than ourselves.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">Every fundraiser we organize is not just about raising funds—it is about bringing people together for a shared cause. It is about creating a collective effort toward positive change.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">To everyone who has supported Divahopes in any way—whether through donations, sharing our message, or simply believing in our work—thank you.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4">You are not just contributors.</p>
+                        <p class="text-slate-600 leading-relaxed mb-4"><strong class="text-slate-800">You are changemakers.</strong></p>
+                        <p class="text-slate-700 leading-relaxed font-semibold italic">And together, we are proving that even the smallest acts of kindness can create the biggest impact.</p>
+                    </div>
+                </div>
+                <button onclick="toggleBlog('blog3-expanded', this)" class="read-more-btn mt-6 flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                    <span class="expand-text">Read Full Article</span>
+                    <span class="collapse-text">Show Less</span>
+                    <span class="material-icons text-sm">arrow_forward</span>
+                </button>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- Write a Blog Section -->
+<section class="py-16 md:py-24 bg-background-light">
+    <div class="max-w-4xl mx-auto px-4 md:px-6">
+        <div class="text-center mb-10 md:mb-14">
+            <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary font-semibold rounded-full text-sm uppercase tracking-wider mb-4">
+                <span class="material-icons text-sm align-middle mr-1">edit_note</span>
+                Share Your Voice
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Write a <span class="text-primary">Blog</span></h2>
+            <p class="text-slate-500 max-w-xl mx-auto">Have a story to share? Whether you're a volunteer, donor, or community member — your voice matters. Submit your blog and inspire others.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl soft-shadow border border-primary/5 p-6 md:p-10 lg:p-12">
+            <form id="blog-form" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 ml-1">Your Name</label>
+                        <input id="blog-author" class="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all placeholder:text-slate-400" placeholder="John Doe" type="text" required/>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 ml-1">Email Address</label>
+                        <input id="blog-email" class="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all placeholder:text-slate-400" placeholder="john@example.com" type="email" required/>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 ml-1">Blog Title</label>
+                    <input id="blog-title" class="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all placeholder:text-slate-400" placeholder="Give your story a compelling title..." type="text" required/>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 ml-1">Category</label>
+                    <select id="blog-category" class="w-full px-5 py-3.5 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all text-slate-600">
+                        <option value="story">Personal Story</option>
+                        <option value="volunteer">Volunteer Experience</option>
+                        <option value="impact">Impact Report</option>
+                        <option value="opinion">Opinion & Insights</option>
+                        <option value="event">Event Recap</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 ml-1">Your Blog Content</label>
+                    <textarea id="blog-content" class="w-full px-5 py-4 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all placeholder:text-slate-400 resize-none" placeholder="Share your story, experience, or insights here..." rows="10" required></textarea>
+                </div>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <p class="text-xs text-slate-400 flex items-center gap-1">
+                        <span class="material-icons text-xs">info</span>
+                        Submissions are reviewed before publishing.
+                    </p>
+                    <button type="submit" class="w-full sm:w-auto px-10 py-4 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/30 flex items-center justify-center gap-2">
+                        <span class="material-icons text-lg">send</span>
+                        Submit Blog
+                    </button>
+                </div>
+            </form>
+            <!-- Success message -->
+            <div id="blog-success" class="hidden mt-8 p-6 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
+                <span class="material-icons text-emerald-500 text-4xl mb-2">check_circle</span>
+                <h4 class="font-bold text-emerald-800 text-lg mb-1">Blog Submitted Successfully!</h4>
+                <p class="text-sm text-emerald-600">Thank you for sharing your story. Our team will review and publish it soon.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-gradient pt-24 pb-12 border-t border-primary/10">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-12 mb-12 md:mb-16">
+<div class="space-y-6">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons text-sm">volunteer_activism</span>
+</div>
+<span class="text-xl font-bold text-slate-900">Divahope.</span>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">
+    A global non-profit organization dedicated to fostering hope and providing life-essential resources to children in marginalized communities.
+</p>
+<div class="flex space-x-4">
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-shadow" href="#">
+<i class="material-icons text-lg">facebook</i>
+</a>
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-shadow" href="#">
+<i class="material-icons text-lg">camera_alt</i>
+</a>
+<a class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm hover:shadow-md transition-shadow" href="#">
+<i class="material-icons text-lg">link</i>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Quick Links</h4>
+<ul class="space-y-4 text-slate-500 text-sm">
+<li><a class="hover:text-primary transition-colors" href="index.html">Home</a></li>
+<li><a class="hover:text-primary transition-colors" href="about.html">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="contact.html">Contact</a></li>
+<li><a class="hover:text-primary transition-colors" href="merchandise.html">Merchandise</a></li>
+<li><a class="hover:text-primary transition-colors" href="blog.html">Blog</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Contact Us</h4>
+<ul class="space-y-4 text-slate-500 text-sm">
+<li class="flex items-center space-x-3">
+<span class="material-icons text-primary text-sm">location_on</span>
+<span>123 Hope Avenue, NY 10001</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-icons text-primary text-sm">email</span>
+<span>hello@divahope.org</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="material-icons text-primary text-sm">phone</span>
+<span>+1 (555) 000-HOPE</span>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Newsletter</h4>
+<p class="text-slate-500 text-xs mb-4">Stay updated with our monthly impact stories.</p>
+<div class="relative">
+<input class="w-full bg-white border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary shadow-sm" placeholder="Email address" type="email"/>
+<button class="absolute right-1 top-1 bottom-1 px-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+<span class="material-icons text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-12 border-t border-slate-200/50 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-slate-400 text-xs text-center md:text-left">
+    © 2024 Divahope Foundation. Registered 501(c)(3) Nonprofit Organisation.
+</p>
+<div class="flex space-x-6 text-xs text-slate-400">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+// Toggle blog expanded content
+function toggleBlog(id, btn) {
+    const content = document.getElementById(id);
+    content.classList.toggle('active');
+    btn.classList.toggle('active');
+}
+
+// Blog form submission
+document.getElementById('blog-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('blog-success').classList.remove('hidden');
+});
+</script>
+
+</body></html>
